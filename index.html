@@ -374,6 +374,10 @@ document.addEventListener('DOMContentLoaded', async function() {
     if (window.Babel && typeof window.Babel.transformScriptTags === 'function') {
       window.Babel.transformScriptTags();
     }
+
+    // Fragment targets in the bundled page become available after unpacking.
+    const fragmentTarget = document.getElementById(window.location.hash.slice(1));
+    if (fragmentTarget) fragmentTarget.scrollIntoView();
   } catch (err) {
     setStatus('Error unpacking: ' + err.message);
     console.error('Bundle unpack error:', err);
